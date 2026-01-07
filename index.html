@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER | Futuristic Interior Design</title>
+    <link rel="stylesheet" href="aether.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Urbanist:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Matrix Rain Effect -->
+    <div class="matrix-rain" id="matrixRain"></div>
+
+    <!-- Holographic Cursor -->
+    <div class="holo-cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="holo-nav">
+        <div class="nav-container">
+            <a href="#" class="brand-holo">AETHER</a>
+            
+            <div class="holo-links">
+                <a href="#showcase" class="holo-link">Showcase</a>
+                <a href="#gallery" class="holo-link">Gallery</a>
+                <a href="#tech" class="holo-link">Technology</a>
+                <a href="#contact" class="holo-link">Contact</a>
+            </div>
+            
+            <div class="holo-actions">
+                <button class="holo-btn">
+                    <i class="fas fa-vr-cardboard"></i>
+                    VR Tour
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="holo-hero">
+        <div class="hero-matrix"></div>
+        <div class="hero-content">
+            <div class="hero-glitch">BEYOND CONVENTION</div>
+            <h1 class="hero-title">
+                Future
+                <span>Interiors</span>
+            </h1>
+            <p class="hero-description">
+                We merge quantum design principles with artificial intelligence to create 
+                living spaces that adapt, evolve, and transcend traditional boundaries. 
+                Experience the next dimension of interior architecture.
+            </p>
+            
+            <div class="hero-stats-holo">
+                <div class="stat-holo-item">
+                    <span class="stat-holo-number" data-count="150">0</span>
+                    <span class="stat-holo-label">Quantum Projects</span>
+                </div>
+                <div class="stat-holo-item">
+                    <span class="stat-holo-number" data-count="32">0</span>
+                    <span class="stat-holo-label">Countries</span>
+                </div>
+                <div class="stat-holo-item">
+                    <span class="stat-holo-number" data-count="99">0</span>
+                    <span class="stat-holo-label">Innovation Index</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Holographic Showcase -->
+    <section class="holo-showcase" id="showcase">
+        <h2 class="showcase-holo-title">Design Principles</h2>
+        <div class="holo-grid">
+            <div class="holo-card">
+                <div class="holo-card-number">01</div>
+                <h3 class="holo-card-title">Adaptive Intelligence</h3>
+                <p class="holo-card-description">
+                    Spaces that learn and evolve with inhabitants through 
+                    AI-driven environmental adaptation and predictive comfort systems.
+                </p>
+                <button class="holo-btn">Explore</button>
+            </div>
+            
+            <div class="holo-card">
+                <div class="holo-card-number">02</div>
+                <h3 class="holo-card-title">Holographic Integration</h3>
+                <p class="holo-card-description">
+                    Seamless blending of physical and digital realms through 
+                    holographic interfaces and augmented reality overlays.
+                </p>
+                <button class="holo-btn">Explore</button>
+            </div>
+            
+            <div class="holo-card">
+                <div class="holo-card-number">03</div>
+                <h3 class="holo-card-title">Quantum Materials</h3>
+                <p class="holo-card-description">
+                    Advanced nanomaterials with shape-shifting properties, 
+                    self-healing surfaces, and programmable textures.
+                </p>
+                <button class="holo-btn">Explore</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Gallery -->
+    <section class="holo-gallery" id="gallery">
+        <div class="gallery-header">
+            <h2 class="gallery-title">Project Gallery</h2>
+            <p class="gallery-subtitle">HOVER TO REVEAL</p>
+        </div>
+        
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Quantum Residence" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-category">Quantum</span>
+                    <h3 class="gallery-name">Neo Tokyo Residence</h3>
+                    <p class="gallery-location">Tokyo, Japan</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Holographic Space" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-category">Holographic</span>
+                    <h3 class="gallery-name">Cyberpunk Loft</h3>
+                    <p class="gallery-location">Seoul, Korea</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="AI Smart Home" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-category">AI Smart</span>
+                    <h3 class="gallery-name">Silicon Valley Hub</h3>
+                    <p class="gallery-location">San Francisco, USA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="tech-section" id="tech">
+        <h2 class="tech-title">Core <span>Technologies</span></h2>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="tech-card-title">Neural Architecture</h3>
+                <p class="tech-card-description">
+                    AI-powered design systems that create personalized 
+                    spaces based on neurological patterns and behavior analysis.
+                </p>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <h3 class="tech-card-title">Nanotech Surfaces</h3>
+                <p class="tech-card-description">
+                    Self-cleaning, color-changing, and texture-adapting 
+                    surfaces using quantum dot technology and nanomaterials.
+                </p>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3 class="tech-card-title">Holo-Projection</h3>
+                <p class="tech-card-description">
+                    Volumetric displays and holographic interfaces that 
+                    seamlessly integrate digital information with physical space.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="holo-contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-holo-info">
+                <h2 class="contact-holo-title">Initiate <span>Project</span></h2>
+                <p class="contact-holo-description">
+                    Begin your journey into the future of living. Our quantum design 
+                    team will create a bespoke experience tailored to your vision.
+                </p>
+                
+                <div class="holo-details">
+                    <div class="holo-detail">
+                        <div class="holo-detail-icon">
+                            <i class="fas fa-comment-dots"></i>
+                        </div>
+                        <div class="holo-detail-text">
+                            <h4>Consultation</h4>
+                            <p>quantum@aether.design</p>
+                        </div>
+                    </div>
+                    
+                    <div class="holo-detail">
+                        <div class="holo-detail-icon">
+                            <i class="fas fa-satellite-dish"></i>
+                        </div>
+                        <div class="holo-detail-text">
+                            <h4>Transmission</h4>
+                            <p>+1 (555) 888-9999</p>
+                        </div>
+                    </div>
+                    
+                    <div class="holo-detail">
+                        <div class="holo-detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="holo-detail-text">
+                            <h4>Quantum Hub</h4>
+                            <p>888 Silicon Valley, CA 94000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-holo-form">
+                <h3 class="form-holo-title">Transmission Form</h3>
+                <form id="holoForm">
+                    <div class="holo-form-group">
+                        <input type="text" id="holoName" required>
+                        <label class="holo-form-label" for="holoName">Full Name</label>
+                    </div>
+                    
+                    <div class="holo-form-group">
+                        <input type="email" id="holoEmail" required>
+                        <label class="holo-form-label" for="holoEmail">Quantum Address</label>
+                    </div>
+                    
+                    <div class="holo-form-group">
+                        <select id="holoProject" required>
+                            <option value="" disabled selected></option>
+                            <option value="quantum">Quantum Residence</option>
+                            <option value="holographic">Holographic Space</option>
+                            <option value="ai">AI Smart Home</option>
+                            <option value="bespoke">Bespoke Design</option>
+                        </select>
+                        <label class="holo-form-label" for="holoProject">Project Type</label>
+                    </div>
+                    
+                    <div class="holo-form-group">
+                        <textarea id="holoMessage" rows="4" required></textarea>
+                        <label class="holo-form-label" for="holoMessage">Transmission Details</label>
+                    </div>
+                    
+                    <button type="submit" class="holo-submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Initiate Transmission
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="holo-footer">
+        <div class="footer-holo-container">
+            <div class="footer-holo-content">
+                <div class="footer-holo-brand">
+                    <div class="footer-holo-logo">AETHER</div>
+                    <p class="footer-holo-description">
+                        Pioneering the intersection of quantum physics, artificial intelligence, 
+                        and interior architecture to redefine human living spaces.
+                    </p>
+                    <div class="holo-social">
+                        <a href="#" class="holo-social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="holo-social-link"><i class="fab fa-dribbble"></i></a>
+                        <a href="#" class="holo-social-link"><i class="fab fa-behance"></i></a>
+                        <a href="#" class="holo-social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-holo-col">
+                    <h4>Quantum Design</h4>
+                    <a href="#">Adaptive Intelligence</a>
+                    <a href="#">Holographic Integration</a>
+                    <a href="#">Nanotech Materials</a>
+                    <a href="#">Neural Architecture</a>
+                </div>
+                
+                <div class="footer-holo-col">
+                    <h4>Innovation</h4>
+                    <a href="#">Research & Development</a>
+                    <a href="#">Quantum Labs</a>
+                    <a href="#">AI Integration</a>
+                    <a href="#">Future Projects</a>
+                </div>
+                
+                <div class="footer-holo-col">
+                    <h4>Transmission</h4>
+                    <a href="#">Quantum Consultation</a>
+                    <a href="#">VR Demonstrations</a>
+                    <a href="#">Project Initiation</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            
+            <div class="footer-holo-bottom">
+                <p>© 2024 AETHER Quantum Design. All rights reserved. | Transcending spatial dimensions since 2024.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="aether.js"></script>
+</body>
+  </html>
