@@ -1,0 +1,946 @@
+:root {
+    /* Futuristic Color Palette */
+    --neon-cyan: #00f3ff;
+    --holographic-purple: #9d00ff;
+    --holographic-blue: #0066ff;
+    --dark-matter: #000010;
+    --void-black: #000000;
+    --space-gray: #1a1a2e;
+    --hologram-white: rgba(255, 255, 255, 0.9);
+    --neon-pink: #ff00ff;
+    
+    /* Holographic Effects */
+    --hologram-gradient: linear-gradient(45deg, 
+        var(--neon-cyan), 
+        var(--holographic-blue), 
+        var(--holographic-purple),
+        var(--neon-pink)
+    );
+    
+    --holo-glow: 
+        0 0 60px rgba(0, 243, 255, 0.3),
+        0 0 100px rgba(157, 0, 255, 0.2),
+        0 0 140px rgba(255, 0, 255, 0.1);
+    
+    --matrix-grid: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.03"><rect width="100" height="100" fill="none" stroke="%2300f3ff" stroke-width="0.5"/></svg>');
+    
+    /* Futuristic Shadows */
+    --neon-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+    --deep-space-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    
+    /* Animations */
+    --transition-hologram: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-matrix: all 0.3s linear;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--dark-matter);
+    color: var(--hologram-white);
+    overflow-x: hidden;
+    position: relative;
+    cursor: none;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(157, 0, 255, 0.05) 0%, transparent 20%),
+        var(--matrix-grid);
+    background-size: 100px 100px;
+    z-index: -2;
+    animation: matrixMove 20s linear infinite;
+}
+
+@keyframes matrixMove {
+    from { background-position: 0 0; }
+    to { background-position: 100px 100px; }
+}
+
+/* Holographic Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    background: var(--void-black);
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(to bottom, transparent, var(--space-gray));
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--hologram-gradient);
+    border-radius: 4px;
+}
+
+/* Holographic Cursor */
+.holo-cursor {
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    background: var(--hologram-gradient);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+    mix-blend-mode: screen;
+    animation: holoPulse 2s infinite;
+}
+
+@keyframes holoPulse {
+    0%, 100% { 
+        box-shadow: 
+            0 0 20px var(--neon-cyan),
+            0 0 40px var(--holographic-purple);
+    }
+    50% { 
+        box-shadow: 
+            0 0 30px var(--neon-cyan),
+            0 0 60px var(--holographic-purple);
+    }
+}
+
+/* Navigation - Holographic */
+.holo-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 50px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    transition: var(--transition-hologram);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.brand-holo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: var(--hologram-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-decoration: none;
+    letter-spacing: 4px;
+    position: relative;
+}
+
+.brand-holo::after {
+    content: '◈';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--neon-cyan);
+    font-size: 1rem;
+    animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+
+.holo-links {
+    display: flex;
+    gap: 50px;
+}
+
+.holo-link {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--hologram-white);
+    text-decoration: none;
+    position: relative;
+    padding: 10px 0;
+    transition: var(--transition-hologram);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.holo-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--hologram-gradient);
+    transition: width 0.4s ease;
+}
+
+.holo-link:hover::before {
+    width: 100%;
+}
+
+.holo-link:hover {
+    color: var(--neon-cyan);
+    text-shadow: var(--neon-shadow);
+}
+
+.holo-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.holo-btn {
+    padding: 12px 35px;
+    background: transparent;
+    border: 2px solid transparent;
+    background: linear-gradient(var(--dark-matter), var(--dark-matter)) padding-box,
+                var(--hologram-gradient) border-box;
+    color: var(--hologram-white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: var(--transition-hologram);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+}
+
+.holo-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.holo-btn:hover::before {
+    left: 100%;
+}
+
+.holo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--holo-glow);
+}
+
+/* Hero Section - Futuristic */
+.holo-hero {
+    height: 110vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.hero-matrix {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(45deg, rgba(0, 0, 16, 0.9) 0%, rgba(26, 26, 46, 0.9) 100%),
+        var(--matrix-grid);
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 900px;
+    z-index: 2;
+    position: relative;
+}
+
+.hero-glitch {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    color: var(--neon-cyan);
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+    0%, 100% { 
+        text-shadow: 
+            2px 0 var(--neon-pink),
+            -2px 0 var(--holographic-blue);
+    }
+    50% { 
+        text-shadow: 
+            -2px 0 var(--neon-pink),
+            2px 0 var(--holographic-blue);
+    }
+}
+
+.hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 6.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 40px;
+    position: relative;
+    background: var(--hologram-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+}
+
+.hero-title span {
+    display: block;
+    font-size: 7.5rem;
+    font-weight: 800;
+    text-shadow: var(--holo-glow);
+}
+
+.hero-description {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 700px;
+    margin-bottom: 60px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.hero-stats-holo {
+    display: flex;
+    gap: 80px;
+    margin-top: 80px;
+}
+
+.stat-holo-item {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.stat-holo-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    display: block;
+    text-shadow: var(--holo-glow);
+    position: relative;
+}
+
+.stat-holo-number::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--hologram-gradient);
+    opacity: 0.5;
+}
+
+.stat-holo-label {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--hologram-white);
+    text-transform: uppercase;
+    margin-top: 15px;
+    opacity: 0.7;
+}
+
+/* Holographic Showcase */
+.holo-showcase {
+    padding: 150px 50px;
+    position: relative;
+    background: var(--void-black);
+    overflow: hidden;
+}
+
+.showcase-holo-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 5rem;
+    text-align: center;
+    margin-bottom: 100px;
+    color: transparent;
+    background: var(--hologram-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    position: relative;
+}
+
+.showcase-holo-title::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 3px;
+    background: var(--hologram-gradient);
+}
+
+.holo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.holo-card {
+    background: rgba(26, 26, 46, 0.3);
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    border-radius: 20px;
+    padding: 50px;
+    transition: var(--transition-hologram);
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.holo-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--hologram-gradient);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.holo-card:hover::before {
+    opacity: 0.1;
+}
+
+.holo-card:hover {
+    border-color: transparent;
+    box-shadow: var(--holo-glow);
+    transform: translateY(-10px) scale(1.02);
+}
+
+.holo-card-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    margin-bottom: 20px;
+    text-shadow: var(--neon-shadow);
+}
+
+.holo-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    color: var(--hologram-white);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.holo-card-description {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* Interactive Gallery */
+.holo-gallery {
+    padding: 150px 50px;
+    background: var(--dark-matter);
+    position: relative;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.gallery-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4rem;
+    color: transparent;
+    background: var(--hologram-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    margin-bottom: 20px;
+}
+
+.gallery-subtitle {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 1.3rem;
+    color: var(--neon-cyan);
+    letter-spacing: 3px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-item:hover .gallery-img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    transform: translateY(100%);
+    transition: var(--transition-hologram);
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+.gallery-category {
+    display: inline-block;
+    padding: 10px 25px;
+    background: var(--hologram-gradient);
+    color: var(--void-black);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    border-radius: 25px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.gallery-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    color: var(--hologram-white);
+    margin-bottom: 10px;
+    text-shadow: var(--holo-glow);
+}
+
+.gallery-location {
+    color: var(--neon-cyan);
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Technology Section */
+.tech-section {
+    padding: 150px 50px;
+    background: var(--space-gray);
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 80px;
+    color: var(--hologram-white);
+}
+
+.tech-title span {
+    color: transparent;
+    background: var(--hologram-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.tech-card {
+    background: rgba(0, 0, 16, 0.5);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 20px;
+    padding: 50px 40px;
+    transition: var(--transition-hologram);
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent,
+        var(--neon-cyan),
+        transparent 30%
+    );
+    transform: rotate(0deg);
+    animation: techRotate 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+@keyframes techRotate {
+    to { transform: rotate(360deg); }
+}
+
+.tech-card:hover::after {
+    opacity: 0.1;
+}
+
+.tech-card:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: var(--holo-glow);
+}
+
+.tech-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 243, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    color: var(--neon-cyan);
+    position: relative;
+}
+
+.tech-icon::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50%;
+    animation: holoPulse 2s infinite;
+}
+
+.tech-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: var(--hologram-white);
+    margin-bottom: 20px;
+}
+
+.tech-card-description {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+}
+
+/* Contact Hologram */
+.holo-contact {
+    padding: 150px 50px;
+    background: var(--void-black);
+    position: relative;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.contact-holo-form {
+    background: rgba(26, 26, 46, 0.5);
+    padding: 60px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-holo-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--hologram-gradient);
+    animation: scanline 3s linear infinite;
+}
+
+@keyframes scanline {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.form-holo-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    color: var(--hologram-white);
+    margin-bottom: 40px;
+    background: var(--hologram-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.holo-form-group {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.holo-form-group input,
+.holo-form-group textarea,
+.holo-form-group select {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(0, 243, 255, 0.05);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 10px;
+    color: var(--hologram-white);
+    font-size: 1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: var(--transition-hologram);
+}
+
+.holo-form-group input:focus,
+.holo-form-group textarea:focus,
+.holo-form-group select:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: var(--neon-shadow);
+    background: rgba(0, 243, 255, 0.1);
+}
+
+.holo-form-label {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    transition: var(--transition-hologram);
+    pointer-events: none;
+    font-size: 1rem;
+}
+
+.holo-form-group input:focus + .holo-form-label,
+.holo-form-group input:valid + .holo-form-label,
+.holo-form-group textarea:focus + .holo-form-label,
+.holo-form-group textarea:valid + .holo-form-label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.9rem;
+    background: var(--dark-matter);
+    padding: 0 10px;
+    color: var(--neon-cyan);
+}
+
+.holo-submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--hologram-gradient);
+    border: none;
+    border-radius: 10px;
+    color: var(--void-black);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: var(--transition-hologram);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+}
+
+.holo-submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.holo-submit-btn:hover::before {
+    left: 100%;
+}
+
+.holo-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--holo-glow);
+}
+
+.contact-holo-info {
+    padding-right: 50px;
+}
+
+.contact-holo-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4.5rem;
+    color: var(--hologram-white);
+    margin-bottom: 30px;
+    line-height: 1.1;
+}
+
+.contact-holo-title span {
+    color: transparent;
+    background: var(--hologram-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.contact-holo-description {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+.holo-details {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.holo-detail {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.holo-detail-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(0, 243, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--neon-cyan);
+    position: relative;
+}
+
+.holo-detail-icon::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50%;
+    animation: holoPulse 2s infinite;
+}
+
+.holo-detail-text h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    color: var(--hologram-white);
+    margin-bottom: 8px;
+}
+
+.holo-detail-text p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+}
+
+/* Holographic Footer */
+.holo-footer {
+    background: var(--void-black);
+    padding: 100px 50px 40px;
+    border-top: 1px solid rgba(0, 243, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-holo-container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.footer-holo-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 80px;
+}
+
+.footer-holo-brand {
+    margin-bottom: 40px;
+}
+
+.footer-holo-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: transparent;
+    background: var(--hologram-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    margin-bottom: 25px;
+}
+
+.footer-holo-description {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-si
